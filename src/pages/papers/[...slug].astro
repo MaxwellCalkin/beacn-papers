@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Paper from '../../layouts/Paper.astro';
+
+export async function getStaticPaths() {
+  const papers = (await getCollection('papers'))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => a.data.weight - b.data.weight);
+
+  return papers.map((paper, idx) => {
+    const prev = idx > 0 ? papers[idx - 1] : null;
+    const next = idx < papers.length - 1 ? papers[idx + 1] : null;
+    return {
+      params: { slug: paper.id },
+      props: {
+        paper,
+        prev: prev ? { slug: prev.id, title: prev.data.title.replace(/<[^>]+>/g, ''), paperNumber: prev.data.paperNumber } : null,
+        next: next ? { slug: next.id, title: next.data.title.replace(/<[^>]+>/g, ''), paperNumber: next.data.paperNumber } : null,
+      },
+    };
+  });
+}
+
+const { paper, prev, next } = Astro.props;
+const { Content } = await render(paper);
+---
+
+<Paper
+  title={paper.data.title}
+  subtitle={paper.data.subtitle}
+  abstract={paper.data.abstract}
+  paperNumber={paper.data.paperNumber}
+  series={paper.data.series}
+  date={paper.data.date}
+  author={paper.data.author}
+  tags={paper.data.tags}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</Paper>

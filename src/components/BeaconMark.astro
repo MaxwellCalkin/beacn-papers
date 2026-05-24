@@ -1,0 +1,40 @@
+---
+interface Props {
+  size?: number;
+  glow?: boolean;
+}
+const { size = 22, glow = false } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  class:list={['beacon-mark', { 'beacon-mark--glow': glow }]}
+>
+  <defs>
+    <radialGradient id={`bg-${size}`} cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f5b651" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f5b651" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="28" r="24" fill={`url(#bg-${size})`}/>
+  <path
+    d="M32 14 C 26 22, 24 28, 24 34 a 8 8 0 0 0 16 0 c 0 -6 -2 -12 -8 -20 z"
+    fill="#f5b651"
+  />
+  <path
+    d="M32 22 C 29 27, 28 30, 28 33 a 4 4 0 0 0 8 0 c 0 -3 -1 -6 -4 -11 z"
+    fill="#f1e7d0"
+  />
+  <rect x="22" y="46" width="20" height="2" fill="#f5b651"/>
+  <rect x="24" y="50" width="16" height="1.5" fill="#d18a2c"/>
+</svg>
+
+<style>
+  .beacon-mark--glow {
+    filter: drop-shadow(0 0 12px rgba(245, 182, 81, 0.6));
+  }
+</style>

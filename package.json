@@ -1,0 +1,17 @@
+{
+  "name": "beacn-papers",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A collection of papers on the values of beacn.space",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.1.1"
+  }
+}

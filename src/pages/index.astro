@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const allPapers = (await getCollection('papers'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => a.data.weight - b.data.weight);
+
+const featured = allPapers.filter((p) => p.data.featured);
+const all = allPapers;
+---
+
+<Base>
+  <main class="page">
+    <section class="hero">
+      <div class="hero__inner stagger">
+        <div>
+          <p class="eyebrow hero__eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Volume I · An open archive</span>
+          </p>
+          <h1 class="hero__title">
+            Papers on the values of <em>beacn.space</em>,<br/>
+            a platform for collective<br/>
+            visions of a positive future.
+          </h1>
+        </div>
+        <div class="hero__lede">
+          <p>
+            beacn aggregates what humans want tomorrow to look like — through
+            posts, votes, and a living signal called the <em>goodness direction</em>.
+          </p>
+          <p>
+            These papers explore why that matters: as art, as alignment research,
+            as a public commons for the imagination.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    {featured.length > 0 && (
+      <section class="section" aria-labelledby="featured-heading">
+        <header class="section__head">
+          <h2 class="section__title" id="featured-heading">
+            <em>Featured</em> papers
+          </h2>
+          <span class="section__meta">{String(featured.length).padStart(2, '0')} · Curator's selection</span>
+        </header>
+
+        <div class="featured stagger">
+          {featured.map((paper) => (
+            <a class="featured-card" href={`${base}/papers/${paper.id}`}>
+              <div class="featured-card__num">Paper {paper.data.paperNumber}</div>
+              <h3 class="featured-card__title" set:html={paper.data.title}></h3>
+              {paper.data.subtitle && (
+                <p class="featured-card__subtitle">{paper.data.subtitle}</p>
+              )}
+              <p class="featured-card__abstract">{paper.data.abstract}</p>
+              <span class="featured-card__cta">
+                Read paper
+                <span class="arrow">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="archive-heading">
+      <header class="section__head">
+        <h2 class="section__title" id="archive-heading">
+          The <em>archive</em>
+        </h2>
+        <span class="section__meta">{String(all.length).padStart(2, '0')} papers · Volume I</span>
+      </header>
+
+      <div class="archive">
+        {all.map((paper) => (
+          <a class="archive__row" href={`${base}/papers/${paper.id}`}>
+            <span class="archive__num">{paper.data.paperNumber}</span>
+            <div>
+              <div class="archive__title" set:html={paper.data.title}></div>
+              {paper.data.subtitle && (
+                <div class="archive__subtitle">{paper.data.subtitle}</div>
+              )}
+            </div>
+            <div class="archive__meta">
+              {paper.data.tags.slice(0, 3).map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

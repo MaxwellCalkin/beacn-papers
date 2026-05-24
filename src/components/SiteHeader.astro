@@ -1,0 +1,16 @@
+---
+import BeaconMark from './BeaconMark.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<header class="site-header">
+  <a href={`${base}/`} class="site-header__brand" aria-label="beacn papers home">
+    <BeaconMark size={22} />
+    <span class="wordmark">the <em>beacn</em> papers</span>
+  </a>
+  <nav class="site-header__nav" aria-label="primary">
+    <a href={`${base}/`}>Papers</a>
+    <a href={`${base}/about`}>About</a>
+    <a href="https://beacn.space" target="_blank" rel="noopener">beacn.space ↗</a>
+  </nav>
+</header>

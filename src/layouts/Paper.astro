@@ -1,0 +1,83 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  abstract: string;
+  paperNumber: string;
+  series: string;
+  date: Date;
+  author: string;
+  tags: string[];
+  prev?: { slug: string; title: string; paperNumber: string } | null;
+  next?: { slug: string; title: string; paperNumber: string } | null;
+}
+
+const { title, subtitle, abstract, paperNumber, series, date, author, tags, prev, next } = Astro.props;
+
+const dateFmt = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base title={title} description={abstract}>
+  <article class="paper page">
+    <div class="paper__nav">
+      <a href={`${base}/`}>← Back to archive</a>
+    </div>
+
+    <header class="paper__header stagger">
+      <div class="paper__meta">
+        <span>Paper {paperNumber}</span>
+        <span class="sep"></span>
+        <span class="series">{series}</span>
+      </div>
+
+      <h1 class="paper__title" set:html={title}></h1>
+
+      {subtitle && <p class="paper__subtitle">{subtitle}</p>}
+
+      <blockquote class="paper__abstract">{abstract}</blockquote>
+
+      <div class="paper__byline">
+        <span class="author">{author}</span>
+        <span>{dateFmt}</span>
+        {tags.length > 0 && <span>{tags.join(' · ')}</span>}
+      </div>
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {(prev || next) && (
+      <nav class="paper-footer" aria-label="paper navigation">
+        <div class="paper-footer__col paper-footer__col--prev">
+          {prev ? (
+            <a href={`${base}/papers/${prev.slug}`}>
+              <span class="paper-footer__label">← Previous · {prev.paperNumber}</span>
+              <span class="paper-footer__title">{prev.title}</span>
+            </a>
+          ) : (
+            <span></span>
+          )}
+        </div>
+        <div class="paper-footer__col paper-footer__col--next">
+          {next ? (
+            <a href={`${base}/papers/${next.slug}`}>
+              <span class="paper-footer__label">Next · {next.paperNumber} →</span>
+              <span class="paper-footer__title">{next.title}</span>
+            </a>
+          ) : (
+            <span></span>
+          )}
+        </div>
+      </nav>
+    )}
+  </article>
+</Base>

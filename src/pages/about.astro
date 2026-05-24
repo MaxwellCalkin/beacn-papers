@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base title="About">
+  <main class="page">
+    <section class="about">
+      <div class="paper__meta">
+        <span>About</span>
+        <span class="sep"></span>
+        <span class="series">the beacn papers</span>
+      </div>
+      <h1 class="paper__title">A short note on <em>this archive</em>.</h1>
+
+      <div class="prose">
+        <p>
+          This is a small, growing collection of papers about the values of
+          <a href="https://beacn.space" target="_blank" rel="noopener">beacn.space</a> —
+          a platform that gathers human visions of a positive future and turns the
+          aggregate of our votes into what it calls a <em>goodness direction</em>.
+        </p>
+
+        <p>
+          The papers here are not announcements. They are attempts at thinking out loud
+          about what beacn is, what it could be, and what it implies — for art, for
+          alignment, for the practice of imagining better tomorrows. Some are
+          philosophical. Some are technical. All are short by design.
+        </p>
+
+        <h2>Why a papers site?</h2>
+        <p>
+          A platform that asks people to picture a good future deserves a place to
+          argue about what such a future would mean. Posts on beacn are votes — small,
+          fast, multimodal. Papers are slower. They are a different kind of contribution:
+          a chance to sit with an idea long enough to disagree with it well.
+        </p>
+
+        <h2>How it's organized</h2>
+        <p>
+          Papers are numbered (Paper I.01, Paper I.02, and so on) and grouped by volume.
+          A small number are marked as <em>featured</em> — the editor's current sense of
+          where to start. The rest live in the archive, sorted by weight.
+        </p>
+
+        <h2>Contributing</h2>
+        <p>
+          The repository is open. To propose a paper, open a pull request adding a
+          markdown file under <code>src/content/papers/</code>. Drafts are welcome.
+          Disagreement is welcome. Papers that argue against any premise of beacn are
+          especially welcome — an archive of positive futures benefits from rigorous
+          challenge to its own assumptions.
+        </p>
+
+        <hr/>
+
+        <p>
+          <em>Maintained by Maxwell Calkin. Source on
+          <a href="https://github.com/MaxwellCalkin/beacn-papers" target="_blank" rel="noopener">GitHub</a>.</em>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>
